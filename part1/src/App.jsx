@@ -1,33 +1,36 @@
 const Header = (props) => {
+  console.log(props)
   return <h1>{props.name}</h1>
 }
 
 const Part = (props) => {
+  console.log(props)
   return (
     <div>
-      <p> The course {props.part} has {props.exercises} exercises.
+      <p> The course {props.part.name} has {props.part.exercises} exercises.
       </p>
     </div>
   )
 }
 
 const Content = (props) => {
+  console.log(props)
   return (
     <div>
       <p>Content of the course:</p>
-      <Part part={props.contentOfCourse.part1} exercises={props.contentOfCourse.exercises1} />
-      <Part part={props.contentOfCourse.part2} exercises={props.contentOfCourse.exercises2} />
-      <Part part={props.contentOfCourse.part3} exercises={props.contentOfCourse.exercises3} />
+      <Part part={props.part1} />
+      <Part part={props.part2} />
+      <Part part={props.part3} />
     </div>
   )
 }
 
 const Total = (props) => {
-
+  console.log(props)
   return (
     <div>
-      <p>Total number of exercises:
-        {props.contentOfCourse.exercises1 + props.contentOfCourse.exercises2 + props.contentOfCourse.exercises3}
+      <p>Total number of exercises:  {props.part1.exercises + props.part2.exercises + props.part3.exercises}
+
       </p>
     </div>
   )
@@ -35,24 +38,29 @@ const Total = (props) => {
 
 const App = () => {
 
-  const nameOfCourse = {
-    name: 'Half Stack application development'
-  }
+  const nameOfCourse = 'Half Stack application development'
 
-  const contentOfCourse = {
-    part1: 'Fundamentals of React',
-    exercises1: 10,
-    part2: 'Using props to pass data',
-    exercises2: 7,
-    part3: 'State of a component',
-    exercises3: 14
+  const part1 =
+  {
+    name: 'Fundamentals of React',
+    exercises: 10
+  }
+  const part2 =
+  {
+    name: 'Using props to pass data',
+    exercises: 7
+  }
+  const part3 =
+  {
+    name: 'State of a component',
+    exercises: 14
   }
 
   return (
     <div>
-      <Header name={nameOfCourse.name} />
-      <Content contentOfCourse={contentOfCourse} />
-      <Total contentOfCourse={contentOfCourse} />
+      <Header name={nameOfCourse} />
+      <Content part1={part1} part2={part2} part3={part3} />
+      <Total part1={part1} part2={part2} part3={part3} />
     </div>
   )
 }
