@@ -6,16 +6,15 @@ const Statistics = ({ good, neutral, bad }) => {
   let positive
 
   if (all === 0) {
-    average = 0
+    return (<p>No feedback given</p>)
+
   } else {
     average = (good - bad) / all
-  }
-
-  if (all === 0) {
-    positive = 0
-  } else {
     positive = (good / all) * 100
   }
+
+
+
   return (
     <div>
       <h2>Statistics</h2>
@@ -27,6 +26,7 @@ const Statistics = ({ good, neutral, bad }) => {
       <p>Positive: {positive} %</p>
     </div>
   )
+
 }
 
 const App = () => {
