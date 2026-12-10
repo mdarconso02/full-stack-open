@@ -8,20 +8,25 @@ const Statistics = ({ good, neutral, bad }) => {
   if (all === 0) {
     return (<p>No feedback given</p>)
 
-  } else {
-    average = (good - bad) / all
-    positive = (good / all) * 100
   }
+  average = (good - bad) / all
+  positive = (good / all) * 100
+
 
   return (
     <div>
       <h2>Statistics</h2>
-      <StatisticLine text="Good" feedback={good} />
-      <StatisticLine text="Neutral" feedback={neutral} />
-      <StatisticLine text="Bad" feedback={bad} />
-      <StatisticLine text="All" feedback={all} />
-      <StatisticLine text="Average" feedback={average} />
-      <StatisticLine text="Positive" feedback={positive.toFixed(1) + ' %'} />
+      <table>
+        <tbody>
+
+          <StatisticLine text="Good" feedback={good} />
+          <StatisticLine text="Neutral" feedback={neutral} />
+          <StatisticLine text="Bad" feedback={bad} />
+          <StatisticLine text="All" feedback={all} />
+          <StatisticLine text="Average" feedback={average} />
+          <StatisticLine text="Positive" feedback={positive.toFixed(1) + ' %'} />
+        </tbody>
+      </table>
     </div>
   )
 
@@ -35,7 +40,10 @@ const Button = ({ handleClick, text }) => {
 
 const StatisticLine = ({ text, feedback }) => {
   return (
-    <p>{text}: {feedback}</p>
+    <tr>
+      <td>{text}</td>
+      <td>{feedback}</td>
+    </tr>
   )
 }
 
